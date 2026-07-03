@@ -4,6 +4,44 @@
     header.classList.toggle('scrolled', window.scrollY > 8);
   });
 
+  // mobile menu toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navCta = document.querySelector('.nav-cta');
+  const nav = document.querySelector('.nav');
+
+  if (menuToggle && navLinks && navCta && nav) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('active');
+      navCta.classList.toggle('active', isOpen);
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav') && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+        navCta.classList.remove('active');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // close menu when a link is clicked
+    document.querySelectorAll('.nav-links a, .nav-cta a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        navCta.classList.remove('active');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   // scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
